@@ -5,6 +5,7 @@ import java.time.Instant;
 import com.github.iammuuo.nip.account.entity.Account;
 
 import jakarta.persistence.*;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -12,6 +13,7 @@ import lombok.Setter;
 @Table(name = "short_urls")
 @Getter
 @Setter
+@Builder
 public class ShortUrl {
 
   @Id
@@ -21,6 +23,7 @@ public class ShortUrl {
   @Column(name = "long_url", nullable = false, columnDefinition = "TEXT")
   private String longUrl;
 
+  @Builder.Default
   @Convert(converter = RedirectTypeConverter.class)
   @Column(name = "redirect_type", nullable = false)
   private RedirectType redirectType = RedirectType.TEMPORARY;
