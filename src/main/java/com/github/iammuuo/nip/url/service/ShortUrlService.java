@@ -44,6 +44,12 @@ public class ShortUrlService {
     return toResponse(created);
   }
 
+  public ShortUrlResponse getUrlByShortCode(String shortCode) {
+    final ShortUrl shortUrl = shortUrlRepository.findById(shortCode)
+        .orElseThrow(() -> new ShortCodeNotFoundException(shortCode));
+    return toResponse(shortUrl);
+  }
+
   /*
    * generateUniqueShortUrl
    *
