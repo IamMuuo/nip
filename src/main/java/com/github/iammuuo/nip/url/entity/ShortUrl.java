@@ -5,8 +5,10 @@ import java.time.Instant;
 import com.github.iammuuo.nip.account.entity.Account;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
@@ -14,6 +16,8 @@ import lombok.Setter;
 @Getter
 @Setter
 @Builder
+@NoArgsConstructor
+@AllArgsConstructor
 public class ShortUrl {
 
   @Id
@@ -44,6 +48,9 @@ public class ShortUrl {
   @PrePersist
   protected void onCreate() {
     Instant now = Instant.now();
+    if (redirectType == null) {
+      redirectType = RedirectType.TEMPORARY;
+    }
     createdAt = now;
     updatedAt = now;
   }
@@ -52,4 +59,5 @@ public class ShortUrl {
   protected void onUpdate() {
     updatedAt = Instant.now();
   }
+
 }

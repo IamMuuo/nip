@@ -70,7 +70,7 @@ public class AccountService {
         .active(account.isActive())
         .updatedAt(account.getUpdatedAt())
         .createdAt(account.getCreatedAt())
-        .authorization(apiKeyCreatedResponse)
+        .apiKey(apiKeyCreatedResponse)
         .build();
   }
 

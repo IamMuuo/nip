@@ -132,7 +132,8 @@ public class ApiKeyService {
     return createApiKey(new CreateApiKeyRequest(oldKey.getLabel(),
         oldKey.getScopes() == null || oldKey.getScopes().isBlank()
             ? Set.of("account:read", "api-key:manage")
-            : Set.of(oldKey.getScopes().split(","))));
+            : Set.of(oldKey.getScopes().split(","))),
+        oldKey.getAccount());
   }
 
   private ApiKey ownedKey(UUID id) {
