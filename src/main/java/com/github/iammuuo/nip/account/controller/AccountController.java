@@ -9,10 +9,12 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.github.iammuuo.nip.account.dto.AccountCreatedResponse;
 import com.github.iammuuo.nip.account.dto.AccountResponse;
 import com.github.iammuuo.nip.account.dto.CreateAccountRequest;
 import com.github.iammuuo.nip.account.service.AccountService;
 
+import jakarta.annotation.security.PermitAll;
 import jakarta.validation.Valid;
 import jakarta.websocket.server.PathParam;
 
@@ -36,10 +38,11 @@ public class AccountController {
     this.logger = org.slf4j.LoggerFactory.getLogger(AccountController.class);
   }
 
+  @PermitAll
   @PostMapping
   public ResponseEntity<?> createAccount(
       @Valid @RequestBody CreateAccountRequest accountRequest) {
-    final AccountResponse response = accountService.createAccount(accountRequest);
+    final AccountCreatedResponse response = accountService.createAccount(accountRequest);
 
     if (response == null) {
       logger.error("Failed to save account see previous log.");

@@ -43,7 +43,7 @@ public class ApiKeyService {
   }
 
   @Transactional
-  public ApiKeyCreatedResponse createApiKey(CreateApiKeyRequest createApiKeyRequest) {
+  public ApiKeyCreatedResponse createApiKey(CreateApiKeyRequest createApiKeyRequest, Account owner) {
     final String key = ApiKeyGenerator.generateKey();
     final int separator = key.indexOf('.');
     final String keyId = key.substring(0, separator);
@@ -55,8 +55,10 @@ public class ApiKeyService {
     if (!scopes.stream().allMatch(scope -> scope.matches("[a-z-]+:[a-z-]+"))) {
       throw new IllegalArgumentException("Invalid API key scope");
     }
-    final Account owner = accountRepository.findById(currentAccountId())
-        .orElseThrow(() -> new AccountNotFoundException(currentAccountId()));
+    if (owner == null) {
+      owner = accountRepository.findById(currentAccountId())
+          .orElseThrow(() -> new AccountNotFoundException(currentAccountId()));
+    }
 
     final ApiKey apiKey = ApiKey.builder()
         .label(createApiKeyRequest.label())
@@ -106,7 +108,8 @@ public class ApiKeyService {
         .owner(apiKey.getAccount().getId())
         .label(apiKey.getLabel())
         .scopes(apiKey.getScopes() == null || apiKey.getScopes().isBlank()
-            ? Set.of() : Set.of(apiKey.getScopes().split(",")))
+            ? Set.of()
+            : Set.of(apiKey.getScopes().split(",")))
         .lastUsedAt(apiKey.getLastUsedAt())
         .expiresAt(apiKey.getExpiresAt())
         .createdAt(apiKey.getCreatedAt())
