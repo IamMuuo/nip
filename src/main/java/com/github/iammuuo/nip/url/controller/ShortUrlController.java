@@ -1,6 +1,7 @@
 package com.github.iammuuo.nip.url.controller;
 
 import java.net.URI;
+import java.time.Instant;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -32,6 +33,9 @@ public class ShortUrlController {
   @GetMapping("/{shortCode}")
   public ResponseEntity<?> hello(@PathVariable String shortCode) {
     final ShortUrlResponse shortUrlResponse = shortUrlService.getUrlByShortCode(shortCode);
+    if (shortUrlResponse.expiresAt() != null && shortUrlResponse.expiresAt().isBefore(Instant.now())) {
+      return ResponseEntity.notFound().build();
+    }
     if (shortUrlResponse.redirectType() == RedirectType.TEMPORARY) {
       return ResponseEntity
           .status(HttpStatus.FOUND)
