@@ -26,7 +26,7 @@ public class AuthzController {
 
   @PostMapping
   public ResponseEntity<?> createApiKey(@RequestBody CreateApiKeyRequest createApiKeyRequest) {
-    final ApiKeyCreatedResponse created = apiKeyService.createApiKey(createApiKeyRequest);
+    final ApiKeyCreatedResponse created = apiKeyService.createApiKey(createApiKeyRequest, null);
     return ResponseEntity.status(HttpStatus.CREATED)
         .body(created);
   }
